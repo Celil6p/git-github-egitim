@@ -1,0 +1,2716 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git & GitHub 101 - Başlangıç Rehberi</title>
+
+    <!-- Reveal.js CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+
+    <!-- Highlight.js for code -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --git-orange: #F05032;
+            --github-purple: #6e5494;
+            --accent-cyan: #00D9FF;
+            --accent-green: #00FF87;
+            --accent-yellow: #FFE066;
+            --bg-dark: #0D1117;
+            --bg-card: #161B22;
+            --text-primary: #E6EDF3;
+            --text-secondary: #8B949E;
+            --gradient-1: linear-gradient(135deg, #F05032 0%, #FF6B4A 100%);
+            --gradient-2: linear-gradient(135deg, #6e5494 0%, #9B7DCF 100%);
+            --gradient-3: linear-gradient(135deg, #00D9FF 0%, #00FF87 100%);
+        }
+
+        .reveal-viewport {
+            background: var(--bg-dark);
+            background-image:
+                radial-gradient(ellipse at 20% 80%, rgba(240, 80, 50, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(110, 84, 148, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(0, 217, 255, 0.03) 0%, transparent 70%);
+        }
+
+        .reveal {
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-primary);
+        }
+
+        .reveal h1,
+        .reveal h2,
+        .reveal h3,
+        .reveal h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            text-transform: none;
+            letter-spacing: -0.02em;
+        }
+
+        .reveal h1 {
+            font-size: 2.2em;
+            margin-bottom: 0.2em;
+            margin-top: 0;
+        }
+
+        .reveal h2 {
+            font-size: 1.5em;
+            margin-bottom: 0.3em;
+            margin-top: 0;
+        }
+
+        .reveal h3 {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin-bottom: 0.3em;
+        }
+
+        .reveal p {
+            font-weight: 400;
+            line-height: 1.4;
+            font-size: 0.85em;
+            margin: 0.5em 0;
+        }
+
+        .reveal .slides {
+            width: 100% !important;
+        }
+
+        .reveal .slides>section {
+            padding: 0 40px;
+        }
+
+        .reveal section {
+            height: 100%;
+            justify-content: center;
+        }
+
+        .reveal code {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg-card);
+            padding: 0.2em 0.5em;
+            border-radius: 6px;
+            font-size: 0.85em;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .reveal pre {
+            width: 95%;
+            font-size: 0.6em;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            margin: 1em auto;
+        }
+
+        .reveal pre code {
+            font-family: 'JetBrains Mono', monospace;
+            padding: 1em;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            overflow-y: auto;
+        }
+
+        /* Title Slide Styling */
+        section.title-slide {
+            justify-content: center !important;
+            padding-top: 0 !important;
+        }
+
+        .title-slide h1 {
+            font-size: 2.8em;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.2em;
+        }
+
+        .title-slide .subtitle {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            font-weight: 300;
+            margin: 0.3em 0;
+        }
+
+        .title-slide .icons {
+            margin-top: 1em;
+            display: flex;
+            justify-content: center;
+            gap: 1.5em;
+        }
+
+        .title-slide .icons i {
+            font-size: 2.5em;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+
+        .title-slide .icons .fa-git-alt {
+            color: var(--git-orange);
+        }
+
+        .title-slide .icons .fa-github {
+            color: #fff;
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gradient-text-2 {
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gradient-text-3 {
+            background: var(--gradient-3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.6em;
+            margin-top: 0.6em;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .card-grid-3 {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5em;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 8px;
+            padding: 0.6em 0.8em;
+            text-align: left;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(240, 80, 50, 0.3);
+            box-shadow: 0 15px 30px -10px rgba(240, 80, 50, 0.2);
+        }
+
+        .card i {
+            font-size: 1.4em;
+            margin-bottom: 0.2em;
+            display: block;
+        }
+
+        .card h4 {
+            font-size: 0.9em;
+            margin-bottom: 0.2em;
+            margin-top: 0;
+            color: var(--text-primary);
+        }
+
+        .card p {
+            font-size: 0.75em;
+            color: var(--text-secondary);
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        /* Command Box */
+        .command-box {
+            background: var(--bg-card);
+            border-radius: 8px;
+            padding: 0.5em 0.8em;
+            margin: 0.4em 0;
+            text-align: left;
+            border-left: 3px solid var(--git-orange);
+            display: flex;
+            align-items: center;
+            gap: 0.8em;
+        }
+
+        .command-box code {
+            background: transparent;
+            border: none;
+            padding: 0;
+            font-size: 0.85em;
+            color: var(--accent-cyan);
+        }
+
+        .command-box .desc {
+            color: var(--text-secondary);
+            font-size: 0.75em;
+            margin-left: auto;
+        }
+
+        /* Flow Diagram */
+        .flow-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4em;
+            margin: 0.8em 0;
+            flex-wrap: wrap;
+        }
+
+        .flow-box {
+            background: var(--bg-card);
+            border-radius: 8px;
+            padding: 0.6em 0.9em;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            min-width: 100px;
+        }
+
+        .flow-box p {
+            margin: 0.2em 0 0 0 !important;
+        }
+
+        .flow-box.highlight {
+            border-color: var(--git-orange);
+            box-shadow: 0 0 30px rgba(240, 80, 50, 0.2);
+        }
+
+        .flow-box.highlight-2 {
+            border-color: var(--github-purple);
+            box-shadow: 0 0 30px rgba(110, 84, 148, 0.2);
+        }
+
+        .flow-box.highlight-3 {
+            border-color: var(--accent-green);
+            box-shadow: 0 0 30px rgba(0, 255, 135, 0.2);
+        }
+
+        .flow-arrow {
+            font-size: 1.5em;
+            color: var(--text-secondary);
+        }
+
+        /* Badge */
+        .badge,
+        .badge-2,
+        .badge-3 {
+            display: inline-block;
+            padding: 0.2em 0.7em;
+            border-radius: 15px;
+            font-size: 0.6em;
+            font-weight: 600;
+            margin-bottom: 0.5em;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .badge {
+            background: var(--gradient-1);
+        }
+
+        .badge-2 {
+            background: var(--gradient-2);
+        }
+
+        .badge-3 {
+            background: var(--gradient-3);
+            color: #000;
+        }
+
+        /* List Styling */
+        .reveal ul {
+            list-style: none;
+            padding: 0;
+            margin: 0.5em 0;
+        }
+
+        .reveal ul li {
+            position: relative;
+            padding-left: 1.5em;
+            margin-bottom: 0.4em;
+            text-align: left;
+            font-size: 0.85em;
+            line-height: 1.3;
+        }
+
+        .reveal ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--git-orange);
+            font-weight: bold;
+        }
+
+        .reveal ol {
+            margin: 0.5em 0;
+            padding-left: 1.5em;
+        }
+
+        .reveal ol li {
+            margin-bottom: 0.4em;
+            font-size: 0.85em;
+            line-height: 1.3;
+        }
+
+        /* Branch Visualization */
+        .branch-visual {
+            background: var(--bg-card);
+            border-radius: 10px;
+            padding: 1em;
+            margin: 0.8em auto;
+            max-width: 95%;
+        }
+
+        .branch-line {
+            display: flex;
+            align-items: center;
+            gap: 0.6em;
+            margin: 0.5em 0;
+        }
+
+        .branch-name {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8em;
+            min-width: 80px;
+            text-align: right;
+        }
+
+        .branch-commits {
+            display: flex;
+            gap: 0.3em;
+            align-items: center;
+        }
+
+        .commit-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--git-orange);
+        }
+
+        .commit-dot.green {
+            background: var(--accent-green);
+        }
+
+        .commit-dot.purple {
+            background: var(--github-purple);
+        }
+
+        .commit-line {
+            width: 30px;
+            height: 3px;
+            background: var(--text-secondary);
+        }
+
+        .commit-line.orange {
+            background: var(--git-orange);
+        }
+
+        .commit-line.green {
+            background: var(--accent-green);
+        }
+
+        /* Tips Box */
+        .tip-box {
+            background: rgba(0, 255, 135, 0.1);
+            border: 1px solid var(--accent-green);
+            border-radius: 8px;
+            padding: 0.5em 0.8em;
+            margin: 0.5em auto;
+            text-align: left;
+            font-size: 0.85em;
+            max-width: 95%;
+        }
+
+        .tip-box i {
+            color: var(--accent-green);
+            margin-right: 0.4em;
+        }
+
+        .warning-box {
+            background: rgba(255, 224, 102, 0.1);
+            border: 1px solid var(--accent-yellow);
+            border-radius: 8px;
+            padding: 0.5em 0.8em;
+            margin: 0.5em auto;
+            text-align: left;
+            font-size: 0.85em;
+            max-width: 95%;
+        }
+
+        .warning-box i {
+            color: var(--accent-yellow);
+            margin-right: 0.4em;
+        }
+
+        /* Section Title */
+        .section-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4em;
+            margin: 0;
+        }
+
+        .section-title i {
+            font-size: 0.7em;
+            opacity: 0.8;
+        }
+
+        /* Two Column Layout */
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1em;
+            align-items: start;
+            max-width: 1000px;
+            margin: 0.5em auto;
+        }
+
+        .two-columns>div {
+            text-align: left;
+        }
+
+        .two-columns h4 {
+            font-size: 0.95em;
+            margin-bottom: 0.4em;
+            margin-top: 0.3em;
+        }
+
+        /* Terminal Window */
+        .terminal {
+            background: #1E1E1E;
+            border-radius: 8px;
+            overflow: auto;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.5);
+            max-width: 95%;
+            margin: 0.5em auto;
+        }
+
+        .terminal-header {
+            background: #323232;
+            padding: 0.4em 0.8em;
+            display: flex;
+            gap: 0.3em;
+        }
+
+        .terminal-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .terminal-dot.red {
+            background: #FF5F56;
+        }
+
+        .terminal-dot.yellow {
+            background: #FFBD2E;
+        }
+
+        .terminal-dot.green {
+            background: #27CA40;
+        }
+
+        .terminal-body {
+            padding: 0.7em;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65em;
+            line-height: 1.5;
+        }
+
+        .terminal-body .prompt {
+            color: var(--accent-green);
+        }
+
+        .terminal-body .command {
+            color: var(--text-primary);
+        }
+
+        .terminal-body .output {
+            color: var(--text-secondary);
+        }
+
+        /* Comparison Table */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8em;
+            margin-top: 0.6em;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .comparison-col {
+            background: var(--bg-card);
+            border-radius: 10px;
+            padding: 0.8em;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .comparison-col h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.4em;
+            margin-bottom: 0.5em;
+            margin-top: 0;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1em;
+        }
+
+        /* Emoji headers */
+        .emoji-header {
+            font-size: 0.9em;
+            margin-right: 0.3em;
+        }
+
+        /* Footer */
+        .slide-footer {
+            position: fixed;
+            bottom: 1em;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.7em;
+            color: var(--text-secondary);
+            opacity: 0.6;
+        }
+
+        /* Progress bar color */
+        .reveal .progress {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--git-orange);
+        }
+
+        /* Slide number */
+        .reveal .slide-number {
+            font-family: 'JetBrains Mono', monospace;
+            background: transparent;
+            padding: 0.3em 0.6em;
+            font-size: 0.7em;
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+
+            .card-grid,
+            .card-grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+
+            .reveal h1 {
+                font-size: 2.5em;
+            }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--text-secondary);
+            border-radius: 4px;
+        }
+
+        /* GitHub logo animation */
+        .github-logo-animated {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Highlight keyword */
+        .highlight-word {
+            color: var(--git-orange);
+            font-weight: 600;
+        }
+
+        .highlight-word-2 {
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        /* Summary list */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5em;
+            margin-top: 0.6em;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .summary-item {
+            background: var(--bg-card);
+            border-radius: 8px;
+            padding: 0.5em;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .summary-item i {
+            font-size: 1.3em;
+            margin-bottom: 0.2em;
+            color: var(--git-orange);
+        }
+
+        .summary-item p {
+            font-size: 0.75em;
+            margin: 0.2em 0;
+        }
+
+        .summary-item code {
+            display: block;
+            margin-top: 0.2em;
+            font-size: 0.65em;
+        }
+
+        /* Prevent overflow and ensure content fits */
+        .reveal .slides section {
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .reveal .slides section>* {
+            max-width: 100%;
+        }
+
+        /* Adjust specific slide content */
+        .reveal .slides section>h2+.card-grid,
+        .reveal .slides section>h2+p+.card-grid {
+            margin-top: 0.5em;
+        }
+
+        /* Make icons in flow diagrams and other places more compact */
+        .reveal i.fa-solid,
+        .reveal i.fa-brands {
+            line-height: 1;
+        }
+
+        /* Ensure lists in cards are compact */
+        .card ul,
+        .comparison-col ul {
+            margin: 0.3em 0;
+        }
+
+        .card ul li,
+        .comparison-col ul li {
+            margin-bottom: 0.3em;
+            font-size: 0.8em;
+        }
+
+        /* Force all slides to fit within viewport */
+        .reveal .slides>section {
+            height: calc(var(--vh, 1vh) * 100);
+            display: flex !important;
+            flex-direction: column;
+            justify-content: flex-start;
+            /* Align to top */
+            padding-top: 40px;
+            /* Add some top padding */
+            box-sizing: border-box;
+            overflow: hidden;
+            /* Contain the slide */
+        }
+
+        .slide-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            /* justify-content: center;  <-- Removed for safe centering */
+            width: 100%;
+            overflow-x: scroll;
+            overflow-y: hidden;
+            /* Ensure it takes available height */
+            min-height: 0;
+            /* Allow shrinking to fit available space */
+            scrollbar-width: thin;
+        }
+
+        /* Safe Centering: Pushes content to center if fits, scrolls if overflows */
+        .slide-content::before,
+        .slide-content::after {
+            content: '';
+            flex-grow: 1;
+            display: block;
+            height: 0;
+            flex-shrink: 0;
+            /* Prevent shrinking */
+        }
+
+        .reveal .slides>section>* {
+            flex-shrink: 0;
+            /* Prevent shrinking of title */
+        }
+
+        .reveal .slides>section>.slide-content>* {
+            flex-shrink: 0;
+        }
+
+        /* Ensure terminals and code blocks don't overflow */
+        .terminal,
+        .reveal pre,
+        .command-box,
+        .tip-box,
+        .warning-box {
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        /* Responsive adjustments for smaller screens */
+        @media (max-height: 700px) {
+            .reveal .slides>section {
+                padding-top: 10px;
+            }
+
+            .terminal {
+                margin: 0.5em auto !important;
+            }
+
+            .reveal h2 {
+                font-size: 1.2em;
+                margin-bottom: 0.2em;
+            }
+
+            .badge {
+                margin-bottom: 0.2em;
+            }
+        }
+
+
+
+
+
+        /* Flow diagrams should wrap and scale */
+        .flow-diagram {
+            flex-wrap: wrap !important;
+            max-width: 100%;
+        }
+
+
+
+        /* Lists should scroll if too long */
+        .reveal ul,
+        .reveal ol {
+            overflow-y: auto;
+        }
+
+        /* Summary grid */
+        .summary-grid {
+            overflow-y: auto;
+        }
+
+        /* Branch visual */
+        .branch-visual {
+            overflow-y: auto;
+        }
+
+        /* Responsive adjustments */
+        @media (max-height: 900px) {
+            .reveal h1 {
+                font-size: 1.8em !important;
+            }
+
+            .reveal h2 {
+                font-size: 1.3em !important;
+            }
+
+            .reveal p {
+                font-size: 0.8em !important;
+            }
+
+            .card {
+                padding: 0.4em 0.6em !important;
+            }
+
+            .card h4 {
+                font-size: 0.85em !important;
+            }
+
+            .card p {
+                font-size: 0.7em !important;
+            }
+
+            .terminal-body,
+            .reveal pre code {
+                font-size: 0.55em !important;
+            }
+
+            .badge,
+            .badge-2,
+            .badge-3 {
+                font-size: 0.5em !important;
+                padding: 0.15em 0.5em !important;
+            }
+        }
+
+        @media (max-height: 768px) {
+            .reveal h1 {
+                font-size: 1.5em !important;
+            }
+
+            .reveal h2 {
+                font-size: 1.1em !important;
+            }
+
+            .reveal p {
+                font-size: 0.75em !important;
+            }
+
+            .card-grid,
+            .card-grid-3 {
+                gap: 0.3em !important;
+            }
+
+            .flow-box {
+                padding: 0.3em 0.5em !important;
+                font-size: 0.8em !important;
+            }
+        }
+
+        /* Scrollbar styling for overflow containers */
+        .card-grid::-webkit-scrollbar,
+        .two-columns::-webkit-scrollbar,
+        .comparison::-webkit-scrollbar,
+        .terminal::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .card-grid::-webkit-scrollbar-thumb,
+        .two-columns::-webkit-scrollbar-thumb,
+        .comparison::-webkit-scrollbar-thumb,
+        .terminal::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+        }
+
+        /* Mobile rotation warning */
+        .rotation-warning {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-dark);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 2em;
+        }
+
+        .rotation-warning i {
+            font-size: 4em;
+            color: var(--git-orange);
+            margin: 0 auto 1em auto;
+            animation: rotate 2s ease-in-out infinite;
+            display: block;
+        }
+
+        @keyframes rotate {
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            50% {
+                transform: rotate(90deg);
+            }
+        }
+
+        .rotation-warning h2 {
+            font-size: 1.5em;
+            margin: 0 auto 0.5em auto;
+            text-align: center;
+        }
+
+        .rotation-warning p {
+            font-size: 1em;
+            color: var(--text-secondary);
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        @media screen and (max-width: 768px) and (orientation: portrait) {
+            .rotation-warning {
+                display: flex !important;
+            }
+        }
+
+        /* General mobile optimizations (all orientations) */
+        @media screen and (max-width: 900px) {
+            /* Override Reveal.js defaults for mobile */
+            .reveal {
+                font-size: 16px !important;
+            }
+
+            .reveal .slides {
+                height: 100vh !important;
+                width: 100vw !important;
+            }
+
+            .reveal .slides > section {
+                height: auto !important;
+                min-height: 100vh !important;
+                padding: 25px 12px 70px 12px !important;
+            }
+
+            /* Make sure content doesn't get cut off */
+            .reveal section > * {
+                max-width: 100%;
+            }
+        }
+
+        /* Move slide number to left side */
+        .reveal .slide-number {
+            right: auto !important;
+            left: 8px !important;
+            bottom: 8px !important;
+        }
+
+        /* Ensure controls don't overlap with slide number */
+        .reveal .controls {
+            bottom: 12px !important;
+            right: 12px !important;
+        }
+
+        /* Make controls more visible on mobile */
+        @media screen and (max-width: 900px) {
+            .reveal .controls {
+                transform: scale(0.8);
+            }
+            .reveal .slide-number {
+                font-size: 0.8em;
+            }
+        }
+
+        /* Mobile landscape optimizations */
+        @media screen and (max-width: 900px) and (orientation: landscape) {
+            /* Completely override Reveal.js centering for mobile */
+            .reveal .slides {
+                height: 100vh !important;
+                width: 100vw !important;
+            }
+
+            .reveal .slides > section {
+                height: auto !important;
+                min-height: 100vh !important;
+                max-height: none !important;
+                top: 0 !important;
+                left: 0 !important;
+                padding: 30px 15px 80px 15px !important;
+                overflow-y: auto !important;
+                overflow-x: hidden !important;
+                display: block !important;
+                transform: none !important;
+                -webkit-overflow-scrolling: touch !important;
+                justify-content: flex-start !important;
+                align-items: flex-start !important;
+            }
+
+            .reveal .slides > section.present {
+                display: block !important;
+            }
+
+            .reveal .slides > section.past,
+            .reveal .slides > section.future {
+                display: none !important;
+            }
+
+            .reveal h1 {
+                font-size: 1.2em !important;
+                margin-bottom: 0.15em !important;
+                margin-top: 0 !important;
+            }
+            .reveal h2 {
+                font-size: 1em !important;
+                margin-bottom: 0.2em !important;
+                margin-top: 0 !important;
+            }
+            .reveal h3 {
+                font-size: 0.85em !important;
+            }
+            .reveal p {
+                font-size: 0.6em !important;
+                margin: 0.25em 0 !important;
+            }
+            .card {
+                padding: 0.25em 0.3em !important;
+            }
+            .card h4 {
+                font-size: 0.65em !important;
+                margin-bottom: 0.08em !important;
+                margin-top: 0 !important;
+            }
+            .card p {
+                font-size: 0.55em !important;
+                line-height: 1.2 !important;
+            }
+            .card i {
+                font-size: 0.9em !important;
+                margin-bottom: 0.08em !important;
+            }
+            .card-grid,
+            .card-grid-3 {
+                gap: 0.25em !important;
+                max-height: 55vh !important;
+                overflow-y: auto !important;
+                margin-top: 0.3em !important;
+                margin-bottom: 0.3em !important;
+            }
+            .terminal-body,
+            .reveal pre code {
+                font-size: 0.4em !important;
+                line-height: 1.25 !important;
+                padding: 0.4em !important;
+            }
+            .terminal {
+                max-height: 45vh !important;
+                overflow-y: auto !important;
+                margin: 0.3em auto !important;
+            }
+            .badge,
+            .badge-2,
+            .badge-3 {
+                font-size: 0.35em !important;
+                padding: 0.08em 0.25em !important;
+                margin-bottom: 0.15em !important;
+            }
+            .flow-box {
+                padding: 0.15em 0.25em !important;
+                font-size: 0.6em !important;
+                min-width: 50px !important;
+            }
+            .flow-box p {
+                font-size: 0.85em !important;
+                margin: 0.1em 0 0 0 !important;
+            }
+            .flow-box strong {
+                font-size: 0.9em !important;
+            }
+            .flow-arrow {
+                font-size: 0.7em !important;
+                margin: 0 0.1em !important;
+            }
+            .flow-diagram {
+                margin: 0.3em 0 !important;
+                max-height: 40vh !important;
+                overflow-x: auto !important;
+                overflow-y: visible !important;
+            }
+            .command-box {
+                padding: 0.2em 0.3em !important;
+                margin: 0.2em auto !important;
+            }
+            .command-box code {
+                font-size: 0.6em !important;
+            }
+            .command-box .desc {
+                font-size: 0.55em !important;
+            }
+            .tip-box,
+            .warning-box {
+                padding: 0.2em 0.3em !important;
+                font-size: 0.6em !important;
+                margin: 0.25em auto !important;
+                max-height: 30vh !important;
+                overflow-y: auto !important;
+            }
+            .two-columns {
+                gap: 0.3em !important;
+                font-size: 0.75em;
+                max-height: 60vh !important;
+                overflow-y: auto !important;
+                margin-top: 0.3em !important;
+            }
+            .two-columns h4 {
+                font-size: 0.75em !important;
+                margin-top: 0.15em !important;
+                margin-bottom: 0.15em !important;
+            }
+            .two-columns ul {
+                max-height: 25vh !important;
+                overflow-y: auto !important;
+                margin: 0.2em 0 !important;
+            }
+            .two-columns ul li {
+                margin-bottom: 0.2em !important;
+                font-size: 0.9em !important;
+            }
+            .branch-visual {
+                font-size: 0.65em;
+                max-height: 45vh !important;
+                overflow-y: auto !important;
+                margin: 0.4em auto !important;
+            }
+            .branch-line {
+                margin: 0.25em 0 !important;
+            }
+            .branch-name {
+                min-width: 50px !important;
+                font-size: 0.65em !important;
+            }
+            .commit-dot {
+                width: 8px !important;
+                height: 8px !important;
+            }
+            .commit-line {
+                width: 15px !important;
+                height: 2px !important;
+            }
+            .summary-grid {
+                gap: 0.25em !important;
+                max-height: 60vh !important;
+                overflow-y: auto !important;
+                margin-top: 0.3em !important;
+            }
+            .summary-item {
+                padding: 0.2em !important;
+            }
+            .summary-item i {
+                font-size: 0.8em !important;
+                margin-bottom: 0.1em !important;
+            }
+            .summary-item p {
+                font-size: 0.55em !important;
+                margin: 0.08em 0 !important;
+            }
+            .summary-item code {
+                font-size: 0.45em !important;
+                margin-top: 0.1em !important;
+            }
+            .comparison {
+                max-height: 60vh !important;
+                overflow-y: auto !important;
+                margin-top: 0.3em !important;
+            }
+            .comparison-col {
+                padding: 0.4em !important;
+            }
+            .comparison-col h4 {
+                font-size: 0.7em !important;
+                margin-bottom: 0.25em !important;
+                margin-top: 0 !important;
+            }
+            .comparison-col ul {
+                margin: 0.2em 0 !important;
+            }
+            .comparison-col ul li {
+                font-size: 0.6em !important;
+                margin-bottom: 0.15em !important;
+            }
+            .title-slide h1 {
+                font-size: 1.8em !important;
+            }
+            .title-slide .subtitle {
+                font-size: 0.85em !important;
+                margin: 0.15em 0 !important;
+            }
+            .title-slide .icons {
+                margin-top: 0.5em !important;
+                gap: 1em !important;
+            }
+            .title-slide .icons i {
+                font-size: 1.5em !important;
+            }
+        }
+
+        /* Extra small phones in landscape */
+        @media screen and (max-width: 667px) and (orientation: landscape) {
+            .reveal h1 {
+                font-size: 1em !important;
+            }
+            .reveal h2 {
+                font-size: 0.85em !important;
+            }
+            .reveal p {
+                font-size: 0.55em !important;
+            }
+            .card {
+                padding: 0.2em 0.25em !important;
+            }
+            .card h4 {
+                font-size: 0.6em !important;
+            }
+            .card p {
+                font-size: 0.5em !important;
+            }
+            .card i {
+                font-size: 0.75em !important;
+            }
+            .card-grid,
+            .card-grid-3 {
+                max-height: 50vh !important;
+            }
+            .terminal-body {
+                font-size: 0.35em !important;
+            }
+            .terminal {
+                max-height: 40vh !important;
+            }
+            .flow-box {
+                font-size: 0.55em !important;
+                padding: 0.12em 0.2em !important;
+                min-width: 40px !important;
+            }
+            .flow-arrow {
+                font-size: 0.6em !important;
+            }
+            .badge,
+            .badge-2,
+            .badge-3 {
+                font-size: 0.3em !important;
+            }
+            .command-box {
+                padding: 0.15em 0.25em !important;
+            }
+            .command-box code {
+                font-size: 0.55em !important;
+            }
+            .two-columns {
+                font-size: 0.7em;
+                max-height: 55vh !important;
+            }
+            .branch-visual {
+                font-size: 0.6em;
+                max-height: 40vh !important;
+            }
+            .summary-grid {
+                max-height: 55vh !important;
+            }
+        }
+
+        /* Consistent slide title alignment */
+        .reveal section h2 {
+            margin-top: 0;
+            margin-bottom: 0.4em;
+        }
+
+        .reveal section>.badge,
+        .reveal section>.badge-2,
+        .reveal section>.badge-3 {
+            margin-top: 0;
+            margin-bottom: 0.3em;
+        }
+
+        /* Add consistent bottom margin to cards */
+        .card {
+            margin-bottom: 0.2em;
+        }
+
+        .card:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Ensure consistent spacing for all slides */
+        .reveal section>*:first-child {
+            margin-top: 0;
+        }
+
+        .reveal section>*:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Global card grid consistency */
+        .card-grid {
+            margin-top: 0.5em;
+            margin-bottom: 0;
+        }
+
+        /* Ensure all terminals fit */
+        .terminal {
+            margin-top: 0.5em;
+            margin-bottom: 0.5em;
+        }
+
+        /* Two column consistency */
+        .two-columns {
+            margin-top: 0.4em;
+        }
+
+        /* Command boxes consistency */
+        .command-box {
+            margin-top: 0.3em;
+            margin-bottom: 0.3em;
+        }
+
+        /* Tip and warning boxes */
+        .tip-box,
+        .warning-box {
+            margin-top: 0.4em;
+            margin-bottom: 0.4em;
+        }
+
+        /* Branch visual consistency */
+        .branch-visual {
+            margin-top: 0.5em;
+            margin-bottom: 0.5em;
+        }
+
+        /* Flow diagram consistency */
+        .flow-diagram {
+            margin-top: 0.5em;
+            margin-bottom: 0.5em;
+        }
+
+        /* Comparison grid consistency */
+        .comparison {
+            margin-top: 0.5em;
+            margin-bottom: 0.5em;
+        }
+
+        /* Summary grid consistency */
+        .summary-grid {
+            margin-top: 0.5em;
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Mobile Rotation Warning -->
+    <div class="rotation-warning">
+        <i class="fa-solid fa-mobile-screen-button"></i>
+        <h2>Daha İyi Deneyim İçin</h2>
+        <p>Lütfen telefonunuzu yatay konuma çevirin</p>
+        <p style="margin-top: 1em; font-size: 0.9em;">
+            <i class="fa-solid fa-rotate"></i> Rotate to landscape
+        </p>
+    </div>
+
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- SLIDE 1: Title -->
+            <section class="title-slide"
+                data-background-gradient="radial-gradient(circle at 30% 70%, rgba(240, 80, 50, 0.15) 0%, transparent 50%), radial-gradient(circle at 70% 30%, rgba(110, 84, 148, 0.15) 0%, transparent 50%)">
+                <h1>Git & GitHub Eğitimi</h1>
+                <div class="icons">
+                    <i class="fa-brands fa-git-alt"></i>
+                    <i class="fa-brands fa-github github-logo-animated"></i>
+                </div>
+                <div style="margin-top: 1.5em; font-size: 0.95em; color: var(--text-primary);">
+                    <p style="margin-bottom: 0.5em; color: var(--text-secondary);"><strong>Eğitmenler:</strong></p>
+                    <p>Celil Altıparmak & Emirhan Sevmez</p>
+                </div>
+                <div style="margin-top: 2em; display: flex; align-items: center; justify-content: center; gap: 0.8em;">
+                    <svg width="45" height="45" viewBox="0 -65.5 256 256" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid">
+                        <g>
+                            <path d="M184.31481,67.7044587 C197.78381,59.9684587 211.21681,52.1694587 224.73181,44.5134587 C237.55981,37.2454587 252.65281,43.9484587 255.56081,58.0924587 C257.24381,66.2744587 253.59081,75.1134587 246.20381,79.4184587 C221.98581,93.5314587 197.73281,107.588459 173.35881,121.430459 C165.81481,125.714459 158.04381,124.926459 151.16881,119.676459 C144.18481,114.346459 141.98381,106.994459 143.62181,98.4374587 C145.49181,91.9234587 149.77181,87.5684587 155.60881,84.3104587 C165.25981,78.9244587 174.75381,73.2544587 184.31481,67.7044587" fill="#FABC05"></path>
+                            <path d="M194.20341,62.0789587 C180.76841,54.2829587 167.29941,46.5479587 153.91141,38.6729587 C141.20241,31.1969587 139.46241,14.7749587 150.25641,5.18295871 C156.50041,-0.364041286 165.98141,-1.62104129 173.40341,2.62395871 C197.73541,16.5409587 222.03541,30.5169587 246.20941,44.7039587 C253.69141,49.0949587 256.89341,56.2199587 255.78641,64.7989587 C254.66141,73.5109587 249.39541,79.0929587 241.16641,81.9539587 C234.58941,83.5919587 228.67841,82.0619587 222.93841,78.6359587 C213.44741,72.9709587 203.79041,67.5829587 194.20341,62.0789587" fill="#109D58"></path>
+                            <path d="M71.7518102,56.5628587 C63.1308102,61.4608587 54.5048102,66.3498587 45.8928102,71.2628587 C40.8548102,74.1368587 35.8728102,77.1088587 30.8088102,79.9348587 C20.6058102,85.6298587 8.48381017,82.2918587 2.69881017,72.2608587 C-2.82218983,62.6888587 0.35081017,50.2788587 10.1768102,44.5428587 C34.2018102,30.5198587 58.2888102,16.5988587 82.4628102,2.83385871 C89.8768102,-1.38814129 97.5688102,-0.857141286 104.42481,4.18985871 C111.66081,9.51685871 114.02981,17.0128587 112.40481,25.8008587 C111.39681,27.9268587 110.79481,30.4198587 109.28581,32.0948587 C106.83081,34.8198587 104.04081,37.4288587 100.93481,39.3448587 C91.3228102,45.2718587 81.4958102,50.8498587 71.7518102,56.5628587" fill="#E94436"></path>
+                            <path d="M61.8670102,62.0569587 C70.4200102,67.0729587 78.9670102,72.0999587 87.5280102,77.1019587 C92.5350102,80.0279587 97.6000102,82.8569587 102.57901,85.8279587 C112.61301,91.8179587 115.78401,103.983959 109.98901,114.008959 C104.45901,123.576959 92.1260102,127.034959 82.2450102,121.391959 C58.0880102,107.596959 33.9890102,93.6989587 9.98101017,79.6459587 C2.61801017,75.3359587 -0.76798983,68.4089587 0.17501017,59.9479587 C1.17001017,51.0169587 6.47701017,45.2179587 14.9000102,42.2309587 C17.2450102,42.0419587 19.7050102,41.3159587 21.9110102,41.7859587 C25.4980102,42.5499587 29.1530102,43.6609587 32.3650102,45.3929587 C42.3040102,50.7529587 52.0480102,56.4749587 61.8670102,62.0569587" fill="#4385F3"></path>
+                        </g>
+                    </svg>
+                    <div style="text-align: left;">
+                        <p style="font-size: 0.9em; margin: 0; font-weight: 600; color: #9AA0A6;">Google Developer Groups</p>
+                        <p style="font-size: 0.75em; margin: 0; color: #9AA0A6;">On Campus • Zonguldak Bülent Ecevit University</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 2: Agenda -->
+            <section>
+                <h2><i class="fa-solid fa-list-check" style="color: var(--git-orange);"></i> Bugün Neler Öğreneceğiz?
+                </h2>
+                <div class="slide-content">
+                    <div class="card-grid">
+                        <div class="card">
+                            <i class="fa-brands fa-git-alt" style="color: var(--git-orange);"></i>
+                            <h4>Git Temelleri</h4>
+                            <p>Versiyon kontrolü nedir, neden önemli?</p>
+                        </div>
+                        <div class="card">
+                            <i class="fa-solid fa-terminal" style="color: var(--accent-cyan);"></i>
+                            <h4>Temel Komutlar</h4>
+                            <p>init, add, commit, status, log</p>
+                        </div>
+                        <div class="card">
+                            <i class="fa-solid fa-code-branch" style="color: var(--accent-green);"></i>
+                            <h4>Branching & Merging</h4>
+                            <p>Dallanma ve birleştirme stratejileri</p>
+                        </div>
+                        <div class="card">
+                            <i class="fa-brands fa-github" style="color: #fff;"></i>
+                            <h4>GitHub İşbirliği</h4>
+                            <p>Remote repo, push, pull, PR</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 3: Problem Statement -->
+            <section>
+                <h2>🤔 Hiç Başınıza Geldi mi?</h2>
+                <div class="slide-content">
+                    <div class="terminal" style="max-width: 90%; margin: 0.8em auto;">
+                        <div class="terminal-header">
+                            <div class="terminal-dot red"></div>
+                            <div class="terminal-dot yellow"></div>
+                            <div class="terminal-dot green"></div>
+                        </div>
+                        <div class="terminal-body" style="text-align: left;">
+                            📁 Proje/<br>
+                            ├── 📄 odev.docx<br>
+                            ├── 📄 odev_v2.docx<br>
+                            ├── 📄 odev_final.docx<br>
+                            ├── 📄 odev_final_v2.docx<br>
+                            ├── 📄 odev_gercek_final.docx<br>
+                            └── 📄 odev_bu_sefer_gercekten_final.docx
+                        </div>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-top: 1em;">Bu kaosun çözümü: <span
+                            class="highlight-word">Versiyon Kontrolü!</span></p>
+                </div>
+            </section>
+
+            <!-- SLIDE 4: What is Git? -->
+            <section>
+                <span class="badge">Temel Kavram</span>
+                <h2 class="section-title">
+                    <i class="fa-brands fa-git-alt" style="color: var(--git-orange);"></i>
+                    Git Nedir?
+                </h2>
+                <div class="slide-content">
+                    <p style="font-size: 0.95em; max-width: 90%; margin: 0 auto;">
+                        Git, projenizdeki <span class="highlight-word">her değişikliği takip eden</span>
+                        ve istediğiniz zaman <span class="highlight-word-2">geçmişe dönmenizi</span> sağlayan
+                        dağıtık bir versiyon kontrol sistemidir.
+                    </p>
+                    <div class="flow-diagram" style="margin-top: 1em;">
+                        <div class="flow-box highlight">
+                            <i class="fa-solid fa-clock-rotate-left" style="color: var(--git-orange);"></i>
+                            <p style="margin: 0.3em 0 0 0; font-size: 0.8em;">Geçmiş Takibi</p>
+                        </div>
+                        <span class="flow-arrow">+</span>
+                        <div class="flow-box highlight-2">
+                            <i class="fa-solid fa-code-branch" style="color: var(--github-purple);"></i>
+                            <p style="margin: 0.3em 0 0 0; font-size: 0.8em;">Paralel Geliştirme</p>
+                        </div>
+                        <span class="flow-arrow">+</span>
+                        <div class="flow-box highlight-3">
+                            <i class="fa-solid fa-users" style="color: var(--accent-green);"></i>
+                            <p style="margin: 0.3em 0 0 0; font-size: 0.8em;">Takım Çalışması</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 5: Git vs GitHub -->
+            <section>
+                <h2>Git vs GitHub</h2>
+                <div class="slide-content">
+                    <div class="comparison">
+                        <div class="comparison-col">
+                            <h4>
+                                <i class="fa-brands fa-git-alt" style="color: var(--git-orange);"></i>
+                                Git
+                            </h4>
+                            <ul>
+                                <li>Yerel bilgisayarınızda çalışır</li>
+                                <li>Komut satırı aracı</li>
+                                <li>Versiyon kontrol sistemi</li>
+                                <li>Ücretsiz ve açık kaynak</li>
+                                <li>İnternet gerektirmez</li>
+                            </ul>
+                        </div>
+                        <div class="comparison-col">
+                            <h4>
+                                <i class="fa-brands fa-github" style="color: #fff;"></i>
+                                GitHub
+                            </h4>
+                            <ul>
+                                <li>Bulut tabanlı platform</li>
+                                <li>Web arayüzü</li>
+                                <li>Git repo hosting servisi</li>
+                                <li>İşbirliği özellikleri</li>
+                                <li>Sosyal kodlama platformu</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="tip-box" style="max-width: 90%; margin: 0.6em auto 2em;">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <strong>Özet:</strong> Git = Motor, GitHub = Garaj + Sosyal Alan
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 6: Why Version Control? -->
+            <section>
+                <span class="badge-2">Neden Önemli?</span>
+                <h2>Versiyon Kontrolünün Faydaları</h2>
+                <div class="slide-content">
+                    <div class="card-grid card-grid-3" style="margin-top: 0.2em; gap: 0.4em;">
+                        <div class="card" style="padding: 0.5em;">
+                            <i class="fa-solid fa-rotate-left" style="color: var(--accent-cyan); font-size: 1.2em;"></i>
+                            <h4 style="font-size: 0.85em;">Geri Alma</h4>
+                            <p style="font-size: 0.7em;">Hata yaptınız mı? Önceki versiyona dönün!</p>
+                        </div>
+                        <div class="card" style="padding: 0.5em;">
+                            <i class="fa-solid fa-magnifying-glass"
+                                style="color: var(--accent-green); font-size: 1.2em;"></i>
+                            <h4 style="font-size: 0.85em;">Değişiklik Takibi</h4>
+                            <p style="font-size: 0.7em;">Kim, ne zaman, neyi değiştirdi?</p>
+                        </div>
+                        <div class="card">
+                            <i class="fa-solid fa-code-merge" style="color: var(--github-purple);"></i>
+                            <h4>Paralel Çalışma</h4>
+                            <p>Aynı anda farklı özellikler geliştirin</p>
+                        </div>
+                        <div class="card">
+                            <i class="fa-solid fa-shield-halved" style="color: var(--git-orange);"></i>
+                            <h4>Yedekleme</h4>
+                            <p>Kodunuz her zaman güvende</p>
+                        </div>
+                        <div class="card">
+                            <i class="fa-solid fa-users-gear" style="color: var(--accent-yellow);"></i>
+                            <h4>Takım İşbirliği</h4>
+                            <p>Çakışmaları kolayca çözün</p>
+                        </div>
+                        <div class="card">
+                            <i class="fa-solid fa-rocket" style="color: var(--accent-cyan);"></i>
+                            <h4>CI/CD Entegrasyonu</h4>
+                            <p>Otomatik test ve deployment</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 7: Installation -->
+            <section>
+                <span class="badge">Kurulum</span>
+                <h2><i class="fa-solid fa-download" style="color: var(--accent-green);"></i> Git Kurulumu</h2>
+                <div class="slide-content">
+                    <div class="two-columns" style="margin-top: 0.2em;">
+                        <div>
+                            <h4 style="color: var(--accent-cyan); margin-bottom: 0.3em;"><i
+                                    class="fa-brands fa-windows"></i> Windows</h4>
+                            <div class="command-box" style="margin: 0.2em 0;">
+                                <code>git-scm.com</code>
+                                <span class="desc">İndirip kurun</span>
+                            </div>
+                            <p style="font-size: 0.75em; color: var(--text-secondary); margin: 0.2em 0;">veya Winget
+                                ile:
+                            </p>
+                            <div class="command-box" style="margin: 0.2em 0;">
+                                <code>winget install Git.Git</code>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--accent-cyan); margin-bottom: 0.3em;"><i
+                                    class="fa-brands fa-apple"></i>
+                                macOS</h4>
+                            <div class="command-box" style="margin: 0.2em 0;">
+                                <code>brew install git</code>
+                            </div>
+                            <h4 style="color: var(--accent-cyan); margin-top: 0.4em; margin-bottom: 0.3em;"><i
+                                    class="fa-brands fa-linux"></i> Linux</h4>
+                            <div class="command-box" style="margin: 0.2em 0;">
+                                <code>sudo apt install git</code>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tip-box" style="margin-top: 0.2em;">
+                        <i class="fa-solid fa-check"></i>
+                        <strong>Kurulumu doğrulayın:</strong> <code>git --version</code>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 8: Initial Configuration -->
+            <section>
+                <span class="badge">İlk Adım</span>
+                <h2><i class="fa-solid fa-gear" style="color: var(--git-orange);"></i> İlk Yapılandırma</h2>
+                <div class="slide-content">
+                    <p>Git'i kullanmadan önce kendinizi tanıtın:</p>
+                    <div class="terminal" style="max-width: 700px; margin: 0.2em auto;">
+                        <div class="terminal-header">
+                            <div class="terminal-dot red"></div>
+                            <div class="terminal-dot yellow"></div>
+                            <div class="terminal-dot green"></div>
+                        </div>
+                        <div class="terminal-body">
+                            <span class="prompt">$</span> <span class="command">git config --global user.name "Adınız
+                                Soyadınız"</span><br>
+                            <span class="prompt">$</span> <span class="command">git config --global user.email
+                                "email@ornek.com"</span><br><br>
+                            <span class="output"># Yapılandırmayı kontrol edin:</span><br>
+                            <span class="prompt">$</span> <span class="command">git config --list</span>
+                        </div>
+                    </div>
+                    <div class="warning-box" style="max-width: 90%; margin: 0.2em auto;">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <strong>Önemli:</strong> GitHub hesabınızla aynı e-postayı kullanın!
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 9: Git Workflow Overview -->
+            <section>
+                <h2>📊 Git İş Akışı</h2>
+                <div class="slide-content">
+                    <div class="flow-diagram" style="flex-wrap: nowrap; margin: 0.6em 0;">
+                        <div class="flow-box" style="padding: 0.5em 0.7em;">
+                            <strong style="color: var(--text-secondary); font-size: 0.85em;">Working Directory</strong>
+                            <p style="font-size: 0.7em; margin: 0.2em 0 0 0;">Çalışma Alanı</p>
+                        </div>
+                        <span class="flow-arrow" style="font-size: 1.2em;">→</span>
+                        <div class="flow-box highlight" style="padding: 0.5em 0.7em;">
+                            <strong style="color: var(--git-orange); font-size: 0.85em;">Staging Area</strong>
+                            <p style="font-size: 0.7em; margin: 0.2em 0 0 0;">Hazırlık Alanı</p>
+                        </div>
+                        <span class="flow-arrow" style="font-size: 1.2em;">→</span>
+                        <div class="flow-box highlight-3" style="padding: 0.5em 0.7em;">
+                            <strong style="color: var(--accent-green); font-size: 0.85em;">Repository</strong>
+                            <p style="font-size: 0.7em; margin: 0.2em 0 0 0;">Depo (.git)</p>
+                        </div>
+                    </div>
+                    <div
+                        style="display: flex; justify-content: center; gap: 2.5em; margin-top: 0.6em; font-size: 0.8em;">
+                        <div style="text-align: center;">
+                            <code style="color: var(--accent-cyan); font-size: 0.9em;">git add</code>
+                            <p style="color: var(--text-secondary); margin: 0.2em 0 0 0; font-size: 0.75em;">↑ Dosyaları
+                                hazırla</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <code style="color: var(--accent-green); font-size: 0.9em;">git commit</code>
+                            <p style="color: var(--text-secondary); margin: 0.2em 0 0 0; font-size: 0.75em;">↑
+                                Değişiklikleri kaydet</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 10: git init -->
+            <section>
+                <span class="badge">Temel Komut #1</span>
+                <h2><code
+                        style="background: var(--gradient-1); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">git init</code>
+                </h2>
+                <div class="slide-content">
+                    <p>Yeni bir Git deposu oluşturur</p>
+                    <div class="terminal" style="max-width: 650px; margin: 0.2em auto;">
+                        <div class="terminal-header">
+                            <div class="terminal-dot red"></div>
+                            <div class="terminal-dot yellow"></div>
+                            <div class="terminal-dot green"></div>
+                        </div>
+                        <div class="terminal-body">
+                            <span class="prompt">$</span> <span class="command">mkdir projem</span><br>
+                            <span class="prompt">$</span> <span class="command">cd projem</span><br>
+                            <span class="prompt">$</span> <span class="command">git init</span><br>
+                            <span class="output">Initialized empty Git repository in /projem/.git/</span>
+                        </div>
+                    </div>
+                    <div class="tip-box" style="max-width: 550px; margin: 0.2em auto;">
+                        <i class="fa-solid fa-folder"></i>
+                        Bu komut gizli bir <code>.git</code> klasörü oluşturur — tüm versiyon geçmişi burada saklanır.
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 11: git status -->
+            <section>
+                <span class="badge">Temel Komut #2</span>
+                <h2><code
+                        style="background: var(--gradient-3); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">git status</code>
+                </h2>
+                <div class="slide-content">
+                    <p>Deponuzun mevcut durumunu gösterir</p>
+                    <div class="terminal" style="max-width: 700px; margin: 0.2em auto;">
+                        <div class="terminal-header">
+                            <div class="terminal-dot red"></div>
+                            <div class="terminal-dot yellow"></div>
+                            <div class="terminal-dot green"></div>
+                        </div>
+                        <div class="terminal-body">
+                            <span class="prompt">$</span> <span class="command">git status</span><br>
+                            <span class="output">On branch main<br><br>
+                                Untracked files:<br>
+                                &nbsp;&nbsp;(use "git add &lt;file&gt;..." to include in what will be committed)<br><br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #E06C75;">index.html</span><br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #E06C75;">style.css</span></span>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-secondary); font-size: 0.9em;">
+                        <i class="fa-solid fa-lightbulb" style="color: var(--accent-yellow);"></i>
+                        Bu komutu <strong>sık sık</strong> kullanın — her zaman nerede olduğunuzu bilin!
+                    </p>
+                </div>
+            </section>
+
+            <!-- SLIDE 12: git add -->
+            <section>
+                <span class="badge">Temel Komut #3</span>
+                <h2><code
+                        style="background: var(--gradient-2); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">git add</code>
+                </h2>
+                <div class="slide-content">
+                    <p>Dosyaları staging area'ya ekler (commit'e hazırlar)</p>
+                    <div class="command-box" style="max-width: 90%; margin: 0.2em auto;">
+                        <code>git add dosya.txt</code>
+                        <span class="desc">Tek dosya</span>
+                    </div>
+                    <div class="command-box" style="max-width: 90%; margin: 0.2em auto;">
+                        <code>git add .</code>
+                        <span class="desc">Tüm değişiklikler</span>
+                    </div>
+                    <div class="command-box" style="max-width: 90%; margin: 0.2em auto;">
+                        <code>git add *.js</code>
+                        <span class="desc">Pattern ile</span>
+                    </div>
+                    <div class="flow-diagram" style="margin-top: 0.8em;">
+                        <div class="flow-box" style="padding: 0.5em 0.8em;">
+                            <span style="color: #E06C75; font-size: 0.9em;">Untracked</span>
+                        </div>
+                        <span class="flow-arrow" style="font-size: 0.85em;">→ git add →</span>
+                        <div class="flow-box highlight" style="padding: 0.5em 0.8em;">
+                            <span style="color: var(--accent-green); font-size: 0.9em;">Staged</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 13: git commit -->
+            <section>
+                <span class="badge">Temel Komut #4</span>
+                <h2><code
+                        style="background: var(--gradient-1); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">git commit</code>
+                </h2>
+                <div class="slide-content">
+                    <p>Değişiklikleri kalıcı olarak kaydeder</p>
+                    <div class="terminal" style="max-width: 700px; margin: 0.5em auto;">
+                        <div class="terminal-header">
+                            <div class="terminal-dot red"></div>
+                            <div class="terminal-dot yellow"></div>
+                            <div class="terminal-dot green"></div>
+                        </div>
+                        <div class="terminal-body">
+                            <span class="prompt">$</span> <span class="command">git commit -m "İlk commit: Proje yapısı
+                                oluşturuldu"</span><br>
+                            <span class="output">[main (root-commit) a1b2c3d] İlk commit: Proje yapısı oluşturuldu<br>
+                                &nbsp;2 files changed, 50 insertions(+)<br>
+                                &nbsp;create mode 100644 index.html<br>
+                                &nbsp;create mode 100644 style.css</span>
+                        </div>
+                    </div>
+                    <div class="tip-box" style="max-width: 90%; margin: 0.5em auto;">
+                        <i class="fa-solid fa-pen"></i>
+                        <strong>İyi commit mesajı yazın:</strong> Ne değiştiğini açık ve kısa anlatın
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 14: Commit Best Practices -->
+            <section>
+                <h2>✨ İyi Commit Mesajları Nasıl Yazılır?</h2>
+                <div class="slide-content">
+                    <div class="comparison" style="margin-top: 0.2em; gap: 0.6em;">
+                        <div class="comparison-col" style="border-color: rgba(255, 80, 80, 0.3); padding: 0.6em;">
+                            <h4 style="font-size: 0.9em; margin-bottom: 0.3em;">
+                                <i class="fa-solid fa-xmark" style="color: #FF5F56;"></i>
+                                Kötü Örnekler
+                            </h4>
+                            <ul style="color: var(--text-secondary); margin: 0.2em 0;">
+                                <li><code>"fix"</code></li>
+                                <li><code>"update"</code></li>
+                                <li><code>"değişiklikler yapıldı"</code></li>
+                                <li><code>"asdasd"</code></li>
+                                <li><code>"son değişiklik"</code></li>
+                            </ul>
+                        </div>
+                        <div class="comparison-col" style="border-color: rgba(0, 255, 135, 0.3); padding: 0.6em;">
+                            <h4 style="font-size: 0.9em; margin-bottom: 0.3em;">
+                                <i class="fa-solid fa-check" style="color: var(--accent-green);"></i>
+                                İyi Örnekler
+                            </h4>
+                            <ul style="margin: 0.2em 0;">
+                                <li><code>"feat: Kullanıcı giriş formu eklendi"</code></li>
+                                <li><code>"fix: Navbar mobilde düzeltildi"</code></li>
+                                <li><code>"docs: README güncellendi"</code></li>
+                                <li><code>"refactor: API çağrıları optimize edildi"</code></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 15: git log -->
+            <section>
+                <span class="badge">Temel Komut #5</span>
+                <h2><code
+                        style="background: var(--gradient-3); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">git log</code>
+                </h2>
+                <div class="slide-content">
+                    <p>Commit geçmişini görüntüler</p>
+                    <div class="terminal" style="max-width: 750px; margin: 0.5em auto;">
+                        <div class="terminal-header">
+                            <div class="terminal-dot red"></div>
+                            <div class="terminal-dot yellow"></div>
+                            <div class="terminal-dot green"></div>
+                        </div>
+                        <div class="terminal-body">
+                            <span class="prompt">$</span> <span class="command">git log --oneline</span><br>
+                            <span class="output"><span style="color: var(--accent-yellow);">e5f6g7h</span> feat: Sepet
+                                özelliği eklendi<br>
+                                <span style="color: var(--accent-yellow);">c3d4e5f</span> fix: Login hatası
+                                düzeltildi<br>
+                                <span style="color: var(--accent-yellow);">a1b2c3d</span> İlk commit: Proje
+                                yapısı</span>
+                        </div>
+                    </div>
+                    <div class="command-box" style="max-width: 90%; margin: 0.5em auto;">
+                        <code>git log --oneline --graph</code>
+                        <span class="desc">Görsel dal grafiği</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 16: Branching Introduction -->
+            <section
+                data-background-gradient="radial-gradient(circle at 50% 50%, rgba(110, 84, 148, 0.2) 0%, transparent 60%)">
+                <span class="badge-2">İleri Seviye</span>
+                <h2 class="section-title">
+                    <i class="fa-solid fa-code-branch" style="color: var(--github-purple);"></i>
+                    Branching (Dallanma)
+                </h2>
+                <div class="slide-content">
+                    <p style="max-width: 90%; margin: 0 auto; font-size: 0.95em;">
+                        Branch'ler, ana kodu bozmadan <span class="highlight-word">paralel geliştirme</span> yapmanızı
+                        sağlar.
+                    </p>
+                    <div class="branch-visual" style="max-width: 90%; margin: 1em auto;">
+                        <div class="branch-line">
+                            <span class="branch-name" style="color: var(--accent-green);">main</span>
+                            <div class="branch-commits">
+                                <div class="commit-dot green"></div>
+                                <div class="commit-line" style="background: var(--accent-green);"></div>
+                                <div class="commit-dot green"></div>
+                                <div class="commit-line" style="background: var(--accent-green);"></div>
+                                <div class="commit-dot green"></div>
+                                <div class="commit-line" style="background: var(--accent-green);"></div>
+                                <div class="commit-dot green"></div>
+                            </div>
+                        </div>
+                        <div class="branch-line" style="margin-left: 200px;">
+                            <span class="branch-name" style="color: var(--github-purple);">feature</span>
+                            <div class="branch-commits">
+                                <div class="commit-dot purple"></div>
+                                <div class="commit-line" style="background: var(--github-purple);"></div>
+                                <div class="commit-dot purple"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 17: Branch Commands -->
+            <section>
+                <h2><i class="fa-solid fa-code-branch" style="color: var(--github-purple);"></i> Branch Komutları</h2>
+                <div class="slide-content">
+                    <div class="command-box" style="max-width: 90%; margin: 0.35em auto;">
+                        <code>git branch</code>
+                        <span class="desc">Branch'leri listele</span>
+                    </div>
+                    <div class="command-box" style="max-width: 90%; margin: 0.35em auto;">
+                        <code>git branch yeni-ozellik</code>
+                        <span class="desc">Yeni branch oluştur</span>
+                    </div>
+                    <div class="command-box" style="max-width: 90%; margin: 0.35em auto;">
+                        <code>git checkout yeni-ozellik</code>
+                        <span class="desc">Branch'e geç</span>
+                    </div>
+                    <div class="command-box" style="max-width: 90%; margin: 0.35em auto;">
+                        <code>git checkout -b yeni-ozellik</code>
+                        <span class="desc">Oluştur + Geç (kısayol)</span>
+                    </div>
+                    <div class="command-box" style="max-width: 90%; margin: 0.35em auto;">
+                        <code>git branch -d yeni-ozellik</code>
+                        <span class="desc">Branch'i sil</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 18: Merge -->
+            <section>
+                <span class="badge-3">Birleştirme</span>
+                <h2><code
+                        style="background: var(--gradient-3); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">git merge</code>
+                </h2>
+                <div class="slide-content">
+                    <p>Branch'leri birleştirir</p>
+                    <div class="terminal" style="max-width: 650px; margin: 0.5em auto;">
+                        <div class="terminal-header">
+                            <div class="terminal-dot red"></div>
+                            <div class="terminal-dot yellow"></div>
+                            <div class="terminal-dot green"></div>
+                        </div>
+                        <div class="terminal-body">
+                            <span class="output"># Önce main branch'ine geç:</span><br>
+                            <span class="prompt">$</span> <span class="command">git checkout main</span><br><br>
+                            <span class="output"># Feature branch'ini birleştir:</span><br>
+                            <span class="prompt">$</span> <span class="command">git merge yeni-ozellik</span><br>
+                            <span class="output">Updating a1b2c3d..e5f6g7h<br>
+                                Fast-forward<br>
+                                &nbsp;feature.js | 25 ++++++++++<br>
+                                &nbsp;1 file changed, 25 insertions(+)</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 19: Merge Conflicts -->
+            <section>
+                <h2>⚠️ Merge Conflict (Çakışma)</h2>
+                <div class="slide-content">
+                    <p style="color: var(--text-secondary);">İki branch aynı satırı değiştirdiğinde çakışma olur</p>
+                    <div class="terminal" style="max-width: 650px; margin: 0.5em auto;">
+                        <div class="terminal-header">
+                            <div class="terminal-dot red"></div>
+                            <div class="terminal-dot yellow"></div>
+                            <div class="terminal-dot green"></div>
+                        </div>
+                        <div class="terminal-body" style="font-size: 0.75em;">
+                            <span class="output">
+                                <<<<<<< HEAD</span><br>
+                                    <span style="color: var(--accent-green);">const mesaj = "Merhaba Dünya";</span><br>
+                                    <span class="output">=======</span><br>
+                                    <span style="color: var(--git-orange);">const mesaj = "Hello World";</span><br>
+                                    <span class="output">>>>>>>> feature-branch</span>
+                        </div>
+                    </div>
+                    <div class="tip-box" style="max-width: 90%; margin: 0.5em auto;">
+                        <i class="fa-solid fa-wrench"></i>
+                        <strong>Çözüm:</strong> Dosyayı düzenle → <code>git add</code> → <code>git commit</code>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 20: GitHub Introduction -->
+            <section
+                data-background-gradient="radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 60%)">
+                <i class="fa-brands fa-github" style="font-size: 2.5em; opacity: 0.9; margin-bottom: 0.1em;"></i>
+                <h2>GitHub'a Hoş Geldiniz</h2>
+                <div class="slide-content">
+                    <p style="font-size: 0.95em; max-width: 90%; margin: 0 auto;">
+                        Dünyanın en büyük <span class="highlight-word">açık kaynak kod platformu</span>
+                    </p>
+                    <div class="card-grid" style="max-width: 95%; margin: 0.4em auto; gap: 0.4em;">
+                        <div class="card" style="padding: 0.5em;">
+                            <i class="fa-solid fa-cloud" style="color: var(--accent-cyan); font-size: 1.2em;"></i>
+                            <h4 style="font-size: 0.9em;">Bulut Depolama</h4>
+                            <p style="font-size: 0.75em;">Kodunuzu güvenle saklayın</p>
+                        </div>
+                        <div class="card" style="padding: 0.5em;">
+                            <i class="fa-solid fa-people-group"
+                                style="color: var(--accent-green); font-size: 1.2em;"></i>
+                            <h4 style="font-size: 0.9em;">İşbirliği</h4>
+                            <p style="font-size: 0.75em;">Takımınızla birlikte çalışın</p>
+                        </div>
+                        <div class="card" style="padding: 0.5em;">
+                            <i class="fa-solid fa-book-open" style="color: var(--github-purple); font-size: 1.2em;"></i>
+                            <h4 style="font-size: 0.9em;">Portfolyo</h4>
+                            <p style="font-size: 0.75em;">Projelerinizi sergileyin</p>
+                        </div>
+                        <div class="card" style="padding: 0.5em;">
+                            <i class="fa-solid fa-robot" style="color: var(--git-orange); font-size: 1.2em;"></i>
+                            <h4 style="font-size: 0.9em;">CI/CD</h4>
+                            <p style="font-size: 0.75em;">GitHub Actions ile otomasyon</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 21: Creating a Repository -->
+            <section>
+                <h2>🆕 GitHub'da Repository Oluşturma</h2>
+                <div class="slide-content">
+                    <div class="two-columns" style="align-items: center;">
+                        <div>
+                            <ol style="text-align: left; padding-left: 1.2em; margin: 0.2em 0;">
+                                <li style="margin-bottom: 0.3em; padding-left: 0.3em; font-size: 0.8em;">GitHub.com'a
+                                    giriş
+                                    yapın</li>
+                                <li style="margin-bottom: 0.3em; padding-left: 0.3em; font-size: 0.8em;"><strong
+                                        style="color: var(--accent-green);">New</strong> veya <strong>+</strong>
+                                    butonuna
+                                    tıklayın</li>
+                                <li style="margin-bottom: 0.3em; padding-left: 0.3em; font-size: 0.8em;">Repository adı
+                                    girin</li>
+                                <li style="margin-bottom: 0.3em; padding-left: 0.3em; font-size: 0.8em;">Public/Private
+                                    seçin</li>
+                                <li style="margin-bottom: 0.3em; padding-left: 0.3em; font-size: 0.8em;">README ekleyin
+                                    (opsiyonel)</li>
+                                <li style="padding-left: 0.3em; font-size: 0.8em;"><strong
+                                        style="color: var(--accent-green);">Create repository</strong></li>
+                            </ol>
+                        </div>
+                        <div>
+                            <div class="card" style="text-align: center;">
+                                <i class="fa-solid fa-globe" style="color: var(--accent-cyan); font-size: 1.8em;"></i>
+                                <h4>Public</h4>
+                                <p>Herkes görebilir<br>Açık kaynak projeler için</p>
+                            </div>
+                            <div class="card" style="text-align: center; margin-top: 0.5em;">
+                                <i class="fa-solid fa-lock" style="color: var(--accent-yellow); font-size: 1.8em;"></i>
+                                <h4>Private</h4>
+                                <p>Sadece siz ve davet ettikleriniz<br>Özel projeler için</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 22: Remote Repository -->
+            <section>
+                <span class="badge">Bağlantı</span>
+                <h2>🔗 Remote Repository Bağlama</h2>
+                <div class="slide-content">
+                    <div class="terminal" style="max-width: 90%; margin: 0.7em auto;">
+                        <div class="terminal-header">
+                            <div class="terminal-dot red"></div>
+                            <div class="terminal-dot yellow"></div>
+                            <div class="terminal-dot green"></div>
+                        </div>
+                        <div class="terminal-body">
+                            <span class="output"># Yeni repo için:</span><br>
+                            <span class="prompt">$</span> <span class="command">git remote add origin
+                                https://github.com/kullanici/repo.git</span><br><br>
+                            <span class="output"># Remote'ları listele:</span><br>
+                            <span class="prompt">$</span> <span class="command">git remote -v</span><br>
+                            <span class="output">origin https://github.com/kullanici/repo.git (fetch)<br>
+                                origin https://github.com/kullanici/repo.git (push)</span>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-secondary); font-size: 0.8em; margin: 0.4em 0;">
+                        <code>origin</code> = remote repository'nin varsayılan takma adı
+                    </p>
+                </div>
+            </section>
+
+            <!-- SLIDE 23: Clone -->
+            <section>
+                <span class="badge-2">Kopyalama</span>
+                <h2><code
+                        style="background: var(--gradient-2); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">git clone</code>
+                </h2>
+                <div class="slide-content">
+                    <p>Mevcut bir repository'yi bilgisayarınıza indirir</p>
+                    <div class="terminal" style="max-width: 750px; margin: 0.5em auto;">
+                        <div class="terminal-header">
+                            <div class="terminal-dot red"></div>
+                            <div class="terminal-dot yellow"></div>
+                            <div class="terminal-dot green"></div>
+                        </div>
+                        <div class="terminal-body">
+                            <span class="prompt">$</span> <span class="command">git clone
+                                https://github.com/kullanici/proje.git</span><br>
+                            <span class="output">Cloning into 'proje'...<br>
+                                remote: Enumerating objects: 156, done.<br>
+                                remote: Total 156 (delta 0), reused 0 (delta 0)<br>
+                                Receiving objects: 100% (156/156), done.</span>
+                        </div>
+                    </div>
+                    <div class="tip-box" style="max-width: 90%; margin: 0.5em auto;">
+                        <i class="fa-solid fa-copy"></i>
+                        Clone, repository'nin tüm geçmişini de indirir!
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 24: Push & Pull -->
+            <section>
+                <h2>🔄 Push & Pull</h2>
+                <div class="slide-content">
+                    <div class="comparison">
+                        <div class="comparison-col" style="border-color: rgba(240, 80, 50, 0.3);">
+                            <h4>
+                                <i class="fa-solid fa-arrow-up" style="color: var(--git-orange);"></i>
+                                git push
+                            </h4>
+                            <p style="color: var(--text-secondary); font-size: 0.9em;">Yerel değişiklikleri GitHub'a
+                                gönderir</p>
+                            <div class="command-box" style="margin-top: 1em;">
+                                <code>git push origin main</code>
+                            </div>
+                            <div class="command-box">
+                                <code>git push -u origin main</code>
+                                <span class="desc" style="font-size: 0.75em;">İlk push</span>
+                            </div>
+                        </div>
+                        <div class="comparison-col" style="border-color: rgba(0, 217, 255, 0.3);">
+                            <h4>
+                                <i class="fa-solid fa-arrow-down" style="color: var(--accent-cyan);"></i>
+                                git pull
+                            </h4>
+                            <p style="color: var(--text-secondary); font-size: 0.9em;">GitHub'daki değişiklikleri
+                                indirir
+                            </p>
+                            <div class="command-box" style="margin-top: 1em;">
+                                <code>git pull origin main</code>
+                            </div>
+                            <div class="command-box">
+                                <code>git pull</code>
+                                <span class="desc" style="font-size: 0.75em;">Kısa versiyon</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flow-diagram" style="margin-top: 0.8em;">
+                        <div class="flow-box">
+                            <span style="font-size: 0.85em;">Yerel Repo</span>
+                        </div>
+                        <span class="flow-arrow" style="color: var(--git-orange); font-size: 0.9em;">← pull | push
+                            →</span>
+                        <div class="flow-box highlight-2">
+                            <span style="font-size: 0.85em;">GitHub</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 25: Pull Request -->
+            <section>
+                <span class="badge-3">Takım Çalışması</span>
+                <h2>🔀 Pull Request (PR)</h2>
+                <div class="slide-content">
+                    <p style="max-width: 90%; margin: 0 auto;">
+                        Değişikliklerinizi <span class="highlight-word">ana koda dahil etmek</span> için başkalarından
+                        onay
+                        isteme mekanizması
+                    </p>
+                    <div class="flow-diagram" style="margin: 1em 0;">
+                        <div class="flow-box">
+                            <span style="font-size: 0.8em;">1. Fork / Branch</span>
+                        </div>
+                        <span class="flow-arrow">→</span>
+                        <div class="flow-box">
+                            <span style="font-size: 0.8em;">2. Commit</span>
+                        </div>
+                        <span class="flow-arrow">→</span>
+                        <div class="flow-box highlight">
+                            <span style="font-size: 0.8em;">3. Push</span>
+                        </div>
+                        <span class="flow-arrow">→</span>
+                        <div class="flow-box highlight-2">
+                            <span style="font-size: 0.8em;">4. PR Aç</span>
+                        </div>
+                        <span class="flow-arrow">→</span>
+                        <div class="flow-box highlight-3">
+                            <span style="font-size: 0.8em;">5. Review & Merge</span>
+                        </div>
+                    </div>
+                    <div class="tip-box" style="max-width: 90%; margin: 0.5em auto;">
+                        <i class="fa-solid fa-users"></i>
+                        PR'lar kod kalitesini artırır — başkaları kodunuzu inceler ve geri bildirim verir
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 26: Fork -->
+            <section>
+                <h2>🍴 Fork Nedir?</h2>
+                <div class="slide-content">
+                    <p>Başka birinin repository'sinin <span class="highlight-word">kendi hesabınıza kopyası</span></p>
+                    <div class="flow-diagram" style="margin: 0.7em 0;">
+                        <div class="flow-box" style="padding: 0.5em 0.7em;">
+                            <i class="fa-solid fa-user" style="font-size: 1.2em; color: var(--text-secondary);"></i>
+                            <p style="margin: 0.3em 0 0 0; font-size: 0.75em;">Orijinal Repo</p>
+                        </div>
+                        <span class="flow-arrow" style="font-size: 0.85em;">→ Fork →</span>
+                        <div class="flow-box highlight" style="padding: 0.5em 0.7em;">
+                            <i class="fa-solid fa-user" style="font-size: 1.2em; color: var(--git-orange);"></i>
+                            <p style="margin: 0.3em 0 0 0; font-size: 0.75em;">Sizin Fork'unuz</p>
+                        </div>
+                        <span class="flow-arrow" style="font-size: 0.85em;">→ PR →</span>
+                        <div class="flow-box" style="padding: 0.5em 0.7em;">
+                            <i class="fa-solid fa-user" style="font-size: 1.2em; color: var(--text-secondary);"></i>
+                            <p style="margin: 0.3em 0 0 0; font-size: 0.75em;">Orijinal Repo</p>
+                        </div>
+                    </div>
+                    <div class="card-grid" style="max-width: 90%; margin: 0.6em auto;">
+                        <div class="card">
+                            <i class="fa-solid fa-code" style="color: var(--accent-green);"></i>
+                            <h4>Açık Kaynak Katkı</h4>
+                            <p>Projelere katkıda bulunun</p>
+                        </div>
+                        <div class="card">
+                            <i class="fa-solid fa-flask" style="color: var(--accent-cyan);"></i>
+                            <h4>Deneme Alanı</h4>
+                            <p>Orijinali bozmadan deneyin</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 27: .gitignore -->
+            <section>
+                <h2>🙈 .gitignore Dosyası</h2>
+                <p style="font-size: 0.8em; margin: 0.3em 0;">Git'in takip <span class="highlight-word">etmemesi</span> gereken dosyaları belirler</p>
+                <div class="two-columns" style="margin-top: 0.3em; max-height: 60vh;">
+                    <div>
+                        <h4 style="color: var(--accent-cyan); margin-bottom: 0.2em; font-size: 0.9em;">Örnek .gitignore</h4>
+                        <div class="terminal" style="max-height: 30vh;">
+                            <div class="terminal-header">
+                                <div class="terminal-dot red"></div>
+                                <div class="terminal-dot yellow"></div>
+                                <div class="terminal-dot green"></div>
+                            </div>
+                            <div class="terminal-body" style="font-size: 0.55em; line-height: 1.3;">
+                                <span class="output"># Dependencies</span><br>
+                                node_modules/<br>
+                                venv/<br>
+                                <span class="output"># Environment</span><br>
+                                .env<br>
+                                <span class="output"># Build</span><br>
+                                dist/<br>
+                                <span class="output"># IDE</span><br>
+                                .vscode/
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--accent-green); margin-bottom: 0.2em; font-size: 0.9em;">Ne Eklenmeli?</h4>
+                        <ul style="margin-top: 0.2em; max-height: 50vh; font-size: 0.85em;">
+                            <li>Bağımlılıklar (node_modules)</li>
+                            <li>Ortam değişkenleri (.env)</li>
+                            <li>Build çıktıları</li>
+                            <li>IDE ayarları</li>
+                            <li>Log dosyaları</li>
+                            <li>OS dosyaları (.DS_Store)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 28: Common Workflow -->
+            <section>
+                <h2>🔄 Günlük Git İş Akışı</h2>
+                <div class="terminal" style="max-width: 90%; margin: 0.5em auto; max-height: 65vh;">
+                    <div class="terminal-header">
+                        <div class="terminal-dot red"></div>
+                        <div class="terminal-dot yellow"></div>
+                        <div class="terminal-dot green"></div>
+                    </div>
+                    <div class="terminal-body" style="font-size: 0.6em; line-height: 1.4;">
+                        <span class="output"># 1. Güncel kodu al</span><br>
+                        <span class="prompt">$</span> <span class="command">git pull</span><br><br>
+                        <span class="output"># 2. Yeni branch oluştur</span><br>
+                        <span class="prompt">$</span> <span class="command">git checkout -b feature/yeni-ozellik</span><br><br>
+                        <span class="output"># 3. Kod yaz... sonra değişiklikleri kaydet</span><br>
+                        <span class="prompt">$</span> <span class="command">git add .</span><br>
+                        <span class="prompt">$</span> <span class="command">git commit -m "feat: Yeni özellik eklendi"</span><br><br>
+                        <span class="output"># 4. GitHub'a gönder</span><br>
+                        <span class="prompt">$</span> <span class="command">git push -u origin feature/yeni-ozellik</span><br><br>
+                        <span class="output"># 5. GitHub'da Pull Request aç!</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 29: Useful Commands -->
+            <section>
+                <h2>🛠️ Faydalı Komutlar</h2>
+                <div class="slide-content">
+                    <div class="card-grid card-grid-3" style="font-size: 0.85em; gap: 0.4em; margin-top: 0.5em;">
+                        <div class="card" style="padding: 0.5em;">
+                            <code style="color: var(--accent-cyan); font-size: 0.85em;">git diff</code>
+                            <p style="font-size: 0.75em; margin-top: 0.2em;">Değişiklikleri göster</p>
+                        </div>
+                        <div class="card" style="padding: 0.5em;">
+                            <code style="color: var(--accent-green); font-size: 0.85em;">git stash</code>
+                            <p style="font-size: 0.75em; margin-top: 0.2em;">Değişiklikleri sakla</p>
+                        </div>
+                        <div class="card" style="padding: 0.5em;">
+                            <code style="color: var(--github-purple); font-size: 0.85em;">git reset</code>
+                            <p style="font-size: 0.75em; margin-top: 0.2em;">Commit'leri geri al</p>
+                        </div>
+                        <div class="card" style="padding: 0.5em;">
+                            <code style="color: var(--git-orange); font-size: 0.85em;">git revert</code>
+                            <p style="font-size: 0.75em; margin-top: 0.2em;">Güvenli geri alma</p>
+                        </div>
+                        <div class="card" style="padding: 0.5em;">
+                            <code style="color: var(--accent-yellow); font-size: 0.85em;">git fetch</code>
+                            <p style="font-size: 0.75em; margin-top: 0.2em;">Remote'u kontrol et</p>
+                        </div>
+                        <div class="card" style="padding: 0.5em;">
+                            <code style="color: var(--accent-cyan); font-size: 0.85em;">git cherry-pick</code>
+                            <p style="font-size: 0.75em; margin-top: 0.2em;">Belirli commit'i al</p>
+                        </div>
+                    </div>
+                    <div class="warning-box" style="max-width: 90%; margin: 0.5em auto; padding: 0.4em 0.6em;">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <code style="font-size: 0.8em;">git reset --hard</code> ve <code
+                            style="font-size: 0.8em;">git push --force</code> dikkatli kullanın!
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 30: Best Practices -->
+            <section>
+                <h2>✅ En İyi Uygulamalar</h2>
+                <div class="card-grid" style="gap: 0.4em; margin-top: 0.4em; max-height: 65vh;">
+                    <div class="card" style="padding: 0.5em 0.6em;">
+                        <i class="fa-solid fa-clock" style="color: var(--accent-green); font-size: 1.2em;"></i>
+                        <h4 style="font-size: 0.85em;">Sık Commit Yapın</h4>
+                        <p style="font-size: 0.7em;">Küçük, anlamlı commit'ler > büyük, karmaşık commit'ler</p>
+                    </div>
+                    <div class="card" style="padding: 0.5em 0.6em;">
+                        <i class="fa-solid fa-pen-fancy" style="color: var(--accent-cyan); font-size: 1.2em;"></i>
+                        <h4 style="font-size: 0.85em;">Açıklayıcı Mesajlar</h4>
+                        <p style="font-size: 0.7em;">Gelecekteki siz teşekkür edecek</p>
+                    </div>
+                    <div class="card" style="padding: 0.5em 0.6em;">
+                        <i class="fa-solid fa-code-branch" style="color: var(--github-purple); font-size: 1.2em;"></i>
+                        <h4 style="font-size: 0.85em;">Branch Kullanın</h4>
+                        <p style="font-size: 0.7em;">main'de direkt çalışmayın</p>
+                    </div>
+                    <div class="card" style="padding: 0.5em 0.6em;">
+                        <i class="fa-solid fa-arrows-rotate" style="color: var(--git-orange); font-size: 1.2em;"></i>
+                        <h4 style="font-size: 0.85em;">Sık Pull Yapın</h4>
+                        <p style="font-size: 0.7em;">Çakışmaları minimize edin</p>
+                    </div>
+                    <div class="card" style="padding: 0.5em 0.6em;">
+                        <i class="fa-solid fa-eye-slash" style="color: var(--accent-yellow); font-size: 1.2em;"></i>
+                        <h4 style="font-size: 0.85em;">.gitignore Kullanın</h4>
+                        <p style="font-size: 0.7em;">Gereksiz dosyaları dahil etmeyin</p>
+                    </div>
+                    <div class="card" style="padding: 0.5em 0.6em;">
+                        <i class="fa-solid fa-file-lines" style="color: var(--text-secondary); font-size: 1.2em;"></i>
+                        <h4 style="font-size: 0.85em;">README Yazın</h4>
+                        <p style="font-size: 0.7em;">Projenizi açıklayın</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 31: Command Summary -->
+            <section>
+                <h2>📋 Komut Özeti</h2>
+                <div class="slide-content">
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <i class="fa-solid fa-play"></i>
+                            <p>Başlat</p>
+                            <code>git init</code>
+                        </div>
+                        <div class="summary-item">
+                            <i class="fa-solid fa-plus"></i>
+                            <p>Ekle</p>
+                            <code>git add</code>
+                        </div>
+                        <div class="summary-item">
+                            <i class="fa-solid fa-save"></i>
+                            <p>Kaydet</p>
+                            <code>git commit</code>
+                        </div>
+                        <div class="summary-item">
+                            <i class="fa-solid fa-info"></i>
+                            <p>Durum</p>
+                            <code>git status</code>
+                        </div>
+                        <div class="summary-item">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                            <p>Geçmiş</p>
+                            <code>git log</code>
+                        </div>
+                        <div class="summary-item">
+                            <i class="fa-solid fa-code-branch"></i>
+                            <p>Dal</p>
+                            <code>git branch</code>
+                        </div>
+                        <div class="summary-item">
+                            <i class="fa-solid fa-arrow-up"></i>
+                            <p>Gönder</p>
+                            <code>git push</code>
+                        </div>
+                        <div class="summary-item">
+                            <i class="fa-solid fa-arrow-down"></i>
+                            <p>Çek</p>
+                            <code>git pull</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 32: Resources -->
+            <section>
+                <h2>📚 Kaynaklar & Sonraki Adımlar</h2>
+                <div class="slide-content">
+                    <div class="card-grid">
+                        <div class="card">
+                            <i class="fa-solid fa-graduation-cap" style="color: var(--accent-cyan);"></i>
+                            <h4>Öğrenme</h4>
+                            <p>
+                                <a href="https://learngitbranching.js.org"
+                                    style="color: var(--accent-cyan);">learngitbranching.js.org</a><br>
+                                <a href="https://git-scm.com/book" style="color: var(--accent-cyan);">Pro Git Book
+                                    (Ücretsiz)</a>
+                            </p>
+                        </div>
+                        <div class="card">
+                            <i class="fa-solid fa-gamepad" style="color: var(--accent-green);"></i>
+                            <h4>Pratik</h4>
+                            <p>
+                                <a href="https://github.com/firstcontributions"
+                                    style="color: var(--accent-green);">First
+                                    Contributions</a><br>
+                                <a href="https://up-for-grabs.net" style="color: var(--accent-green);">Up For Grabs</a>
+                            </p>
+                        </div>
+                        <div class="card">
+                            <i class="fa-solid fa-chalkboard" style="color: var(--github-purple);"></i>
+                            <h4>Cheat Sheet</h4>
+                            <p>
+                                <a href="https://education.github.com/git-cheat-sheet-education.pdf"
+                                    style="color: var(--github-purple);">GitHub Cheat Sheet</a>
+                            </p>
+                        </div>
+                        <div class="card">
+                            <i class="fa-brands fa-youtube" style="color: var(--git-orange);"></i>
+                            <h4>Video</h4>
+                            <p>
+                                <a href="https://www.youtube.com/results?search_query=turkce+git+egitimi"
+                                    style="color: var(--git-orange);">YouTube Türkçe Git</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 33: Live Demo -->
+            <section
+                data-background-gradient="radial-gradient(circle at 50% 50%, rgba(0, 255, 135, 0.1) 0%, transparent 60%)">
+                <span class="badge-3">Sıradaki</span>
+                <h2 style="font-size: 2.2em;">🎮 Canlı Demo Zamanı!</h2>
+                <div class="slide-content">
+                    <p style="font-size: 1em; color: var(--text-secondary);">
+                        Hep birlikte uygulayalım
+                    </p>
+                    <div class="card" style="max-width: 90%; margin: 1em auto; text-align: center;">
+                        <h4>Demo'da yapacaklarımız:</h4>
+                        <ul style="text-align: left; margin-top: 0.5em;">
+                            <li>Yeni repository oluşturma</li>
+                            <li>İlk commit'imizi yapma</li>
+                            <li>GitHub'a push etme</li>
+                            <li>Branch oluşturma ve merge</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 34: Questions -->
+            <section
+                data-background-gradient="radial-gradient(circle at 30% 70%, rgba(240, 80, 50, 0.15) 0%, transparent 50%), radial-gradient(circle at 70% 30%, rgba(110, 84, 148, 0.15) 0%, transparent 50%)">
+                <h2 style="font-size: 2.2em;">🙋 Sorular?</h2>
+                <div class="slide-content">
+                    <p style="font-size: 1em; color: var(--text-secondary); margin-top: 0.8em;">
+                        Herhangi bir sorunuz var mı?
+                    </p>
+                    <div style="margin-top: 1.5em;">
+                        <div class="icons" style="display: flex; justify-content: center; gap: 1.5em;">
+                            <i class="fa-brands fa-git-alt" style="font-size: 2.5em; color: var(--git-orange);"></i>
+                            <i class="fa-brands fa-github" style="font-size: 2.5em; color: #fff;"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 35: Thank You -->
+            <section class="title-slide"
+                data-background-gradient="radial-gradient(circle at 30% 70%, rgba(240, 80, 50, 0.15) 0%, transparent 50%), radial-gradient(circle at 70% 30%, rgba(110, 84, 148, 0.15) 0%, transparent 50%)">
+                <h1 style="font-size: 2.8em;">Teşekkürler!</h1>
+                <p class="subtitle" style="font-size: 1.2em;">Başarılı projeler dilerim 🚀</p>
+                <div style="margin-top: 1.5em; color: var(--text-secondary);">
+                    <p>
+                        <i class="fa-solid fa-terminal" style="color: var(--accent-green);"></i>
+                        <code style="background: transparent; border: none;">git commit -m "Sunumu bitirdim!"</code>
+                    </p>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Reveal.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/plugin/highlight/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/plugin/notes/notes.min.js"></script>
+
+    <script>
+        // Detect mobile and small screens
+        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || window.innerWidth <= 900;
+        const isSmallScreen = window.innerWidth <= 900 || window.innerHeight <= 750;
+
+        Reveal.initialize({
+            hash: true,
+            slideNumber: 'c/t',
+            showSlideNumber: 'all',
+            progress: true,
+            center: !isSmallScreen, // Don't center on mobile/small screens
+            transition: 'slide',
+            transitionSpeed: 'default',
+            backgroundTransition: 'fade',
+            plugins: [RevealHighlight, RevealNotes],
+
+            // Set presentation size - responsive for mobile
+            width: isSmallScreen ? '100%' : 1280,
+            height: isSmallScreen ? '100%' : 720,
+            margin: 0,
+            minScale: isSmallScreen ? 1 : 0.2,
+            maxScale: isSmallScreen ? 1 : 2.0,
+
+            // Disable auto-scaling on mobile
+            disableLayout: isSmallScreen,
+
+            // Keyboard shortcuts
+            keyboard: {
+                38: 'prev', // up arrow
+                40: 'next'  // down arrow
+            },
+
+            // Touch navigation
+            touch: true,
+
+            // Loop back to first slide
+            loop: false,
+
+            // Auto-slide (disabled)
+            autoSlide: 0,
+
+            // Show controls
+            controls: true,
+            controlsTutorial: true,
+            controlsLayout: 'bottom-right',
+
+            // Help overlay
+            help: true
+        });
+
+        // Fix mobile layout after Reveal.js initializes
+        Reveal.on('ready', function() {
+            adjustMobileLayout();
+        });
+
+        Reveal.on('slidechanged', function() {
+            if (isSmallScreen) {
+                adjustMobileLayout();
+            }
+        });
+
+        function adjustMobileLayout() {
+            // Calculate 1vh value to fix mobile browser viewport issues
+            let vh = window.innerHeight * 0.01;
+            document.documentElement.style.setProperty('--vh', `${vh}px`);
+
+            if (isSmallScreen) {
+                // Force all slides to align top and be scrollable
+                document.querySelectorAll('.reveal .slides > section').forEach(section => {
+                    section.style.height = 'auto !important';
+                    section.style.minHeight = window.innerHeight + 'px';
+                    section.style.maxHeight = 'none';
+                    section.style.top = '0 !important';
+                    section.style.display = 'block';
+                    section.style.overflowY = 'auto';
+                    section.style.overflowX = 'hidden';
+                    section.style.paddingTop = '30px';
+                    section.style.paddingBottom = '80px';
+                    section.style.justifyContent = 'flex-start';
+                    section.style.alignItems = 'stretch';
+                    section.style.WebkitOverflowScrolling = 'touch';
+                });
+
+                // Enable native scrolling on slide content
+                document.querySelectorAll('.slide-content').forEach(el => {
+                    el.setAttribute('data-prevent-swipe', '');
+                    el.style.overflowY = 'visible';
+                });
+
+                // Adjust reveal container
+                const slidesContainer = document.querySelector('.reveal .slides');
+                if (slidesContainer) {
+                    slidesContainer.style.height = window.innerHeight + 'px';
+                }
+            }
+        }
+
+        // Listen for resize and orientation changes
+        window.addEventListener('resize', function() {
+            setTimeout(adjustMobileLayout, 100);
+        });
+
+        window.addEventListener('orientationchange', function() {
+            setTimeout(adjustMobileLayout, 300);
+        });
+
+        // Initial call
+        setTimeout(adjustMobileLayout, 100);
+    </script>
+</body>
+
+</html>
